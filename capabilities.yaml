@@ -1,0 +1,190 @@
+# Resin overhang decision: Option A (strict). Resin uses a 0° no-support limit; every RESIN family requires supports_enabled=true. Support cost is out of scope for this step.
+printers:
+  - id: bambu_p2s
+    name: Bambu Lab P2S / A1 Combo
+    tech: FDM
+    build_volume_mm: [256, 256, 256]
+    multi_color: true
+    note: AMS-capable printer; multi-color is limited to PLA and PETG in this matrix.
+  - id: prusa_core_one
+    name: Prusa Core One
+    tech: FDM
+    build_volume_mm: [250, 220, 270]
+    multi_color: false
+    note: Reliable enclosed FDM printer.
+  - id: creality_sparkx_i7
+    name: Creality SparkX i7
+    tech: FDM
+    build_volume_mm: [260, 260, 255]
+    multi_color: false
+  - id: neptune4_max
+    name: Elegoo Neptune 4 Max
+    tech: FDM
+    build_volume_mm: [420, 420, 480]
+    multi_color: false
+    note: Large-format FDM; family limits remain the conservative size guidance for this step.
+  - id: saturn4_ultra
+    name: Elegoo Saturn 4 Ultra 16K
+    tech: RESIN
+    build_volume_mm: [211.68, 118.37, 220]
+    multi_color: false
+  - id: jupiter2
+    name: Elegoo Jupiter 2
+    tech: RESIN
+    build_volume_mm: [302, 162, 300]
+    multi_color: false
+
+materials:
+  - id: pla
+    tech: FDM
+    min_wall_mm: 0.8
+    recommended_wall_mm: 1.2
+    clearance_mm: 0.35
+    overhang_limit_deg: 45
+    multi_color: true
+    color_count: 20
+    bridge_max_mm: 15
+    note: Absolute minimum wall is 0.8 mm; 1.2 mm recommended. Up to 55 degrees may work with good cooling. Short bridges of 10–15 mm may work on tuned machines.
+  - id: petg
+    tech: FDM
+    min_wall_mm: 1.2
+    recommended_wall_mm: 1.2
+    clearance_mm: 0.35
+    overhang_limit_deg: 45
+    multi_color: true
+    color_count: 20
+    bridge_max_mm: 15
+    note: Typical wide color availability (20+); bridge limit is a conservative 15 mm guidance value from the document's 10–15 mm range.
+  - id: tpu
+    tech: FDM
+    min_wall_mm: 2.0
+    recommended_wall_mm: 2.0
+    clearance_mm: 0.5
+    overhang_limit_deg: 45
+    multi_color: false
+    color_count: null
+    note: Fewer color choices; holes are not specifically quantified in the source document.
+  - id: resin_standard
+    tech: RESIN
+    min_wall_mm: 0.6
+    recommended_wall_mm: null
+    clearance_mm: null
+    overhang_limit_deg: 0
+    multi_color: false
+    color_count: null
+    min_hole_horizontal_mm: 1.0
+    min_hole_vertical_mm: 0.8
+    min_wall_supported_mm: 0.4
+    note: Hole minima are rigid/durable guidance; supported wall minimum is 0.4 mm. Flexible-resin hole figures are not modeled because flexible resin is not a stocked material.
+
+families:
+  - family_id: desk_organizer
+    aliases: [desk organizer, desk organiser, desktop organizer, pen holder]
+    category_path: [office, desk accessories]
+    tech: FDM
+    printer_ids: [bambu_p2s, prusa_core_one, creality_sparkx_i7, neptune4_max]
+    supported_materials: [pla, petg]
+    default_printer_id: bambu_p2s
+    default_material_id: pla
+    parameter_schema:
+      width_mm: {type: number, default: 120, min: 20, max: 250, step: 1}
+      depth_mm: {type: number, default: 80, min: 20, max: 250, step: 1}
+      height_mm: {type: number, default: 100, min: 20, max: 250, step: 1}
+      wall_mm: {type: number, default: 1.2, min: 0.4, max: 10, step: 0.1}
+      compartments: {type: count, default: 3, min: 1, max: 12, step: 1}
+      multi_color: {type: boolean, default: false, min: null, max: null, step: null}
+    feasibility_rules:
+      - {rule_id: wall_min, message: "Wall thickness must be at least {material.min_wall_mm} mm.", expression: "params['wall_mm'] >= material.min_wall_mm", reason: "Wall thickness is below the selected material's minimum."}
+      - {rule_id: compartment_size, message: "Each compartment must be at least 30 mm wide.", expression: "params['width_mm'] / params['compartments'] >= 30", reason: "Each organizer compartment needs at least 30 mm of width."}
+      - {rule_id: fits_x, message: "Width must not exceed {printer.build_volume_mm[0]} mm.", expression: "params['width_mm'] <= printer.build_volume_mm[0]", reason: "Width exceeds the selected printer's X build volume."}
+      - {rule_id: fits_y, message: "Depth must not exceed {printer.build_volume_mm[1]} mm.", expression: "params['depth_mm'] <= printer.build_volume_mm[1]", reason: "Depth exceeds the selected printer's Y build volume."}
+      - {rule_id: fits_z, message: "Height must not exceed {printer.build_volume_mm[2]} mm.", expression: "params['height_mm'] <= printer.build_volume_mm[2]", reason: "Height exceeds the selected printer's Z build volume."}
+      - {rule_id: multicolor_available, message: "Multi-color requires PLA/PETG and an AMS-capable printer.", expression: "params['multi_color'] == False or (material.multi_color == True and printer.multi_color == True)", reason: "Multi-color requires PLA/PETG and an AMS-capable printer."}
+      - {rule_id: size_range, message: "Dimensions must be within the functional FDM size guidance.", expression: "max(params['width_mm'], params['depth_mm'], params['height_mm']) <= size_guidance.functional_fdm_max_mm", reason: "Functional FDM dimensions exceed the reliable size guidance."}
+
+  - family_id: planter_pot
+    aliases: [planter, plant pot, flower pot, pot]
+    category_path: [home, planters]
+    tech: FDM
+    printer_ids: [bambu_p2s, prusa_core_one, creality_sparkx_i7, neptune4_max]
+    supported_materials: [pla, petg]
+    default_printer_id: bambu_p2s
+    default_material_id: pla
+    parameter_schema:
+      width_mm: {type: number, default: 100, min: 30, max: 250, step: 1}
+      depth_mm: {type: number, default: 100, min: 30, max: 250, step: 1}
+      height_mm: {type: number, default: 120, min: 30, max: 250, step: 1}
+      wall_mm: {type: number, default: 1.2, min: 0.4, max: 10, step: 0.1}
+      drain_hole_mm: {type: number, default: 4, min: 1, max: 20, step: 0.5}
+      multi_color: {type: boolean, default: false, min: null, max: null, step: null}
+    feasibility_rules:
+      - {rule_id: wall_min, message: "Wall thickness must be at least {material.min_wall_mm} mm.", expression: "params['wall_mm'] >= material.min_wall_mm", reason: "Wall thickness is below the selected material's minimum."}
+      - {rule_id: fits_x, message: "Width must not exceed {printer.build_volume_mm[0]} mm.", expression: "params['width_mm'] <= printer.build_volume_mm[0]", reason: "Width exceeds the selected printer's X build volume."}
+      - {rule_id: fits_y, message: "Depth must not exceed {printer.build_volume_mm[1]} mm.", expression: "params['depth_mm'] <= printer.build_volume_mm[1]", reason: "Depth exceeds the selected printer's Y build volume."}
+      - {rule_id: fits_z, message: "Height must not exceed {printer.build_volume_mm[2]} mm.", expression: "params['height_mm'] <= printer.build_volume_mm[2]", reason: "Height exceeds the selected printer's Z build volume."}
+      - {rule_id: drain_clearance, message: "Drain hole diameter must be at least 2.0 mm.", expression: "params['drain_hole_mm'] >= 2.0", reason: "Drain holes must be at least 2.0 mm to remain useful and printable."}
+      - {rule_id: multicolor_available, message: "Multi-color requires PLA/PETG and an AMS-capable printer.", expression: "params['multi_color'] == False or (material.multi_color == True and printer.multi_color == True)", reason: "Multi-color requires PLA/PETG and an AMS-capable printer."}
+      - {rule_id: size_range, message: "Dimensions must be within the functional FDM size guidance.", expression: "max(params['width_mm'], params['depth_mm'], params['height_mm']) <= size_guidance.functional_fdm_max_mm", reason: "Functional FDM dimensions exceed the reliable size guidance."}
+
+  - family_id: replacement_bracket
+    aliases: [replacement bracket, mounting bracket, repair bracket, support bracket]
+    category_path: [functional parts, brackets]
+    tech: FDM
+    printer_ids: [bambu_p2s, prusa_core_one, creality_sparkx_i7, neptune4_max]
+    supported_materials: [pla, petg, tpu]
+    default_printer_id: bambu_p2s
+    default_material_id: pla
+    parameter_schema:
+      width_mm: {type: number, default: 100, min: 10, max: 250, step: 1}
+      depth_mm: {type: number, default: 40, min: 5, max: 250, step: 1}
+      height_mm: {type: number, default: 80, min: 10, max: 250, step: 1}
+      wall_mm: {type: number, default: 2, min: 0.4, max: 15, step: 0.1}
+      hole_diameter_mm: {type: number, default: 6, min: 1, max: 30, step: 0.5}
+      multi_color: {type: boolean, default: false, min: null, max: null, step: null}
+    feasibility_rules:
+      - {rule_id: wall_min, message: "Wall thickness must be at least {material.min_wall_mm} mm.", expression: "params['wall_mm'] >= material.min_wall_mm", reason: "Wall thickness is below the selected material's minimum."}
+      - {rule_id: fits_x, message: "Width must not exceed {printer.build_volume_mm[0]} mm.", expression: "params['width_mm'] <= printer.build_volume_mm[0]", reason: "Width exceeds the selected printer's X build volume."}
+      - {rule_id: fits_y, message: "Depth must not exceed {printer.build_volume_mm[1]} mm.", expression: "params['depth_mm'] <= printer.build_volume_mm[1]", reason: "Depth exceeds the selected printer's Y build volume."}
+      - {rule_id: fits_z, message: "Height must not exceed {printer.build_volume_mm[2]} mm.", expression: "params['height_mm'] <= printer.build_volume_mm[2]", reason: "Height exceeds the selected printer's Z build volume."}
+      - {rule_id: hole_clearance, message: "Hole diameter must include the 2 mm base allowance plus material clearance.", expression: "params['hole_diameter_mm'] >= 2.0 + 2 * material.clearance_mm", reason: "Hole diameter is too small to preserve a practical fit after print compensation."}
+      - {rule_id: multicolor_available, message: "Multi-color requires PLA/PETG and an AMS-capable printer.", expression: "params['multi_color'] == False or (material.multi_color == True and printer.multi_color == True)", reason: "Multi-color requires PLA/PETG and an AMS-capable printer."}
+      - {rule_id: size_range, message: "Dimensions must be within the functional FDM size guidance.", expression: "max(params['width_mm'], params['depth_mm'], params['height_mm']) <= size_guidance.functional_fdm_max_mm", reason: "Functional FDM dimensions exceed the reliable size guidance."}
+
+  - family_id: tabletop_miniature
+    aliases: [tabletop miniature, miniature, mini figure, gaming miniature]
+    category_path: [hobby, tabletop miniatures]
+    tech: RESIN
+    printer_ids: [saturn4_ultra, jupiter2]
+    supported_materials: [resin_standard]
+    default_printer_id: saturn4_ultra
+    default_material_id: resin_standard
+    supports_required: true
+    parameter_schema:
+      width_mm: {type: number, default: 32, min: 5, max: 150, step: 0.1}
+      depth_mm: {type: number, default: 32, min: 5, max: 150, step: 0.1}
+      height_mm: {type: number, default: 75, min: 5, max: 150, step: 0.1}
+      wall_mm: {type: number, default: 0.6, min: 0.3, max: 5, step: 0.1}
+      hole_horizontal_mm: {type: number, default: 2, min: 0.8, max: 20, step: 0.1}
+      hole_vertical_mm: {type: number, default: 2, min: 0.8, max: 20, step: 0.1}
+      supports_enabled: {type: boolean, default: true, min: null, max: null, step: null}
+      overhang_mm: {type: number, default: 0, min: 0, max: 100, step: 0.1}
+      multi_color: {type: boolean, default: false, min: null, max: null, step: null}
+    feasibility_rules:
+      - {rule_id: wall_min, message: "Resin wall thickness must be at least {material.min_wall_mm} mm (or {material.min_wall_supported_mm} mm if supported).", expression: "params['wall_mm'] >= material.min_wall_mm or (params['supports_enabled'] == True and params['wall_mm'] >= material.min_wall_supported_mm)", reason: "Resin wall thickness is below the supported or unsupported minimum."}
+      - {rule_id: hole_horizontal_min, message: "Horizontal resin holes must be at least {material.min_hole_horizontal_mm} mm.", expression: "params['hole_horizontal_mm'] >= material.min_hole_horizontal_mm", reason: "Horizontal resin holes must be at least 1 mm for rigid parts."}
+      - {rule_id: hole_vertical_min, message: "Vertical resin holes must be at least {material.min_hole_vertical_mm} mm.", expression: "params['hole_vertical_mm'] >= material.min_hole_vertical_mm", reason: "Vertical resin holes must be at least 0.8 mm for rigid parts."}
+      - {rule_id: fits_x, message: "Width must not exceed {printer.build_volume_mm[0]} mm.", expression: "params['width_mm'] <= printer.build_volume_mm[0]", reason: "Width exceeds the selected resin printer's X build volume."}
+      - {rule_id: fits_y, message: "Depth must not exceed {printer.build_volume_mm[1]} mm.", expression: "params['depth_mm'] <= printer.build_volume_mm[1]", reason: "Depth exceeds the selected resin printer's Y build volume."}
+      - {rule_id: fits_z, message: "Height must not exceed {printer.build_volume_mm[2]} mm.", expression: "params['height_mm'] <= printer.build_volume_mm[2]", reason: "Height exceeds the selected resin printer's Z build volume."}
+      - {rule_id: size_range, message: "Dimensions must be within the miniature resin size guidance.", expression: "max(params['width_mm'], params['depth_mm'], params['height_mm']) <= size_guidance.miniature_resin_max_mm", reason: "Miniature exceeds the reliable resin size range of 150 mm."}
+      - {rule_id: resin_supports, message: "Supports are required for this resin part.", expression: "params['supports_enabled'] == True", reason: "This resin family always requires supports under the strict 0-degree no-support policy."}
+      - {rule_id: multicolor_unavailable, message: "True multi-color resin printing is not supported.", expression: "params['multi_color'] == False and material.multi_color == False and printer.multi_color == False", reason: "True multi-color resin printing is not supported."}
+
+size_guidance:
+  miniature_resin_max_mm: 150
+  functional_fdm_max_mm: 250
+  large_fdm_min_mm: 300
+  large_fdm_max_mm: 450
+  multi_color_materials: [pla, petg]
+  resin_multi_color: false
+  note: Large FDM range is guidance only; large props are intentionally outside the four-family scope for this step.

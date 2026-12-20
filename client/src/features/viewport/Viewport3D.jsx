@@ -98,7 +98,15 @@ export default function Viewport3D({ product, loading = false }) {
 
   useEffect(() => {
     const state = stateRef.current;
-    if (!state.scene || !product?.modelUrl) return undefined;
+    if (!state.scene) return undefined;
+    if (!product?.modelUrl) {
+      disposeObject(state.model);
+      if (state.model) state.scene.remove(state.model);
+      state.model = null;
+      setModelLoading(false);
+      setModelError(product ? 'No model preview was generated for this configuration.' : '');
+      return undefined;
+    }
     let disposed = false;
     setModelError('');
     setModelLoading(true);
@@ -143,7 +151,7 @@ export default function Viewport3D({ product, loading = false }) {
       {isLoading && <div className="viewport-loader" role="status"><span className="loader-ring" /><span>{loading ? 'Crafting your object' : 'Loading 3D preview'}</span><small>Usually takes a few seconds</small></div>}
       {modelError && <div className="viewport-error" role="alert"><span>{modelError}</span></div>}
       <div className="viewport-caption"><span>INTERACTIVE VIEW</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
-      {product && <div className="viewport-label"><span className="status-dot" /> LIVE PREVIEW <span className="label-divider" /> {product.category.toUpperCase()}</div>}
+      {product && <div className="viewport-label"><span className="status-dot" /> {product.modelUrl ? 'LIVE PREVIEW' : 'PRINT CHECK'} <span className="label-divider" /> {product.category.toUpperCase()}</div>}
     </div>
   );
 }

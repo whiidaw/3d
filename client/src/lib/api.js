@@ -6,7 +6,24 @@ export async function apiRequest(path, options = {}) {
     headers: { 'Content-Type': 'application/json', ...options.headers },
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error?.message || `Request failed (${response.status}).`);
+  if (!response.ok) {
+    const error = new Error(body.error?.message || `Request failed (${response.status}).`);
+    error.code = body.error?.code;
+    error.suggestions = Array.isArray(body.error?.suggestions) ? body.error.suggestions : [];
+    error.candidates = Array.isArray(body.error?.candidates) ? body.error.candidates : [];
+    error.validationErrors = Array.isArray(body.error?.validationErrors) ? body.error.validationErrors : [];
+    error.nearestValidHint = body.error?.nearestValidHint;
+    error.parameter = body.error?.parameter;
+    error.ruleId = body.error?.ruleId;
+    error.nearestValidValue = body.error?.nearestValidValue;
+    error.requestedValue = body.error?.requestedValue;
+    error.minimum = body.error?.minimum;
+    error.maximum = body.error?.maximum;
+    error.unit = body.error?.unit;
+    error.fallbackPath = body.error?.fallbackPath;
+    error.intentStatus = body.error?.intentStatus;
+    throw error;
+  }
   return body;
 }
 

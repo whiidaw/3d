@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "materials": [
+    { "id": "PLA", "process": "FDM", "minWallThicknessMm": 0.8, "minHoleSlotMm": 2.0, "minBlindHoleMm": 2.0, "minFineDetailMm": 0.6, "overhangAngleLimitDeg": 45, "toleranceMm": 0.25, "surfaceFinishNotes": "Standard layered finish; suitable for indoor decorative and utility products.", "costPerGramUsd": 0.035 },
+    { "id": "PETG", "process": "FDM", "minWallThicknessMm": 0.8, "minHoleSlotMm": 2.0, "minBlindHoleMm": 2.0, "minFineDetailMm": 0.6, "overhangAngleLimitDeg": 45, "toleranceMm": 0.3, "surfaceFinishNotes": "Tougher, slightly flexible layered finish.", "costPerGramUsd": 0.045 },
+    { "id": "ABS", "process": "FDM", "minWallThicknessMm": 0.8, "minHoleSlotMm": 2.0, "minBlindHoleMm": 2.0, "minFineDetailMm": 0.6, "overhangAngleLimitDeg": 45, "toleranceMm": 0.3, "surfaceFinishNotes": "Heat-resistant material; enclosure and warping considerations apply.", "costPerGramUsd": 0.05 },
+    { "id": "TPU", "process": "FDM", "minWallThicknessMm": 1.2, "minHoleSlotMm": 2.5, "minBlindHoleMm": 2.5, "minFineDetailMm": 0.8, "overhangAngleLimitDeg": 40, "toleranceMm": 0.4, "surfaceFinishNotes": "Flexible material; slower print settings and feature checks required.", "costPerGramUsd": 0.07 },
+    { "id": "PA-CF", "process": "FDM", "minWallThicknessMm": 1.0, "minHoleSlotMm": 2.2, "minBlindHoleMm": 2.2, "minFineDetailMm": 0.8, "overhangAngleLimitDeg": 40, "toleranceMm": 0.35, "surfaceFinishNotes": "Engineering composite; abrasive and requires compatible hardware.", "costPerGramUsd": 0.12 },
+    { "id": "PET-CF", "process": "FDM", "minWallThicknessMm": 1.0, "minHoleSlotMm": 2.2, "minBlindHoleMm": 2.2, "minFineDetailMm": 0.8, "overhangAngleLimitDeg": 40, "toleranceMm": 0.35, "surfaceFinishNotes": "Engineering composite; abrasive and requires compatible hardware.", "costPerGramUsd": 0.11 },
+    { "id": "Standard Resin", "process": "SLA", "minWallThicknessMm": 0.6, "minHoleSlotMm": 1.2, "minBlindHoleMm": 1.5, "minFineDetailMm": 0.15, "overhangAngleLimitDeg": 35, "toleranceMm": 0.15, "surfaceFinishNotes": "Fine detail; wash and post-cure required.", "costPerGramUsd": 0.09 }
+  ],
+  "printers": [
+    { "profileId": "fdm_standard", "name": "FDM Standard", "tech": "FDM", "kinematics": "Cartesian", "buildVolumeMm": { "x": 220, "y": 220, "z": 250 }, "nozzleOrXYResolution": "0.4 mm nozzle; 0.2 mm nominal layer height", "multiMaterialNotes": "Single material by default; multicolor requires a compatible tool changer.", "supportedMaterials": ["PLA", "PETG", "ABS", "TPU"] },
+    { "profileId": "fdm_large", "name": "FDM Large Format", "tech": "FDM", "kinematics": "Cartesian", "buildVolumeMm": { "x": 300, "y": 300, "z": 400 }, "nozzleOrXYResolution": "0.4 mm nozzle; 0.2 mm nominal layer height", "multiMaterialNotes": "Single material by default; multicolor requires a compatible tool changer.", "supportedMaterials": ["PLA", "PETG", "ABS", "TPU", "PA-CF", "PET-CF"] },
+    { "profileId": "sla_detail", "name": "SLA Detail", "tech": "SLA", "kinematics": "Masked LCD", "buildVolumeMm": { "x": 130, "y": 80, "z": 160 }, "nozzleOrXYResolution": "50 micron XY pixel; 0.05 mm nominal layer height", "multiMaterialNotes": "Single resin; color is applied after printing.", "supportedMaterials": ["Standard Resin"] }
+  ],
+  "familyDefaults": {
+    "supportedMaterials": ["PLA", "PETG", "ABS", "TPU"],
+    "printerProfileRef": "fdm_standard",
+    "colorOptions": ["black", "white", "grey", "charcoal", "beige", "oak", "walnut", "bronze"],
+    "multiColorSupported": false,
+    "minimumWallThicknessMm": 0.8,
+    "minimumHoleDiameterMm": 2.0,
+    "feasibilityRules": [
+      { "id": "wall_thickness_min", "type": "material_minimum", "parameter": "wallThicknessMm", "materialField": "minWallThicknessMm", "unit": "mm", "message": "Wall thickness is below the selected material's minimum." },
+      { "id": "build_volume_x", "type": "fits_build_axis", "parameter": "width", "printerAxis": "x", "parameterUnit": "cm", "message": "Width exceeds the selected printer's X build limit." },
+      { "id": "build_volume_y", "type": "fits_build_axis", "parameter": "depth", "printerAxis": "y", "parameterUnit": "cm", "message": "Depth exceeds the selected printer's Y build limit." },
+      { "id": "build_volume_z", "type": "fits_build_axis", "parameter": "height", "printerAxis": "z", "parameterUnit": "cm", "message": "Height exceeds the selected printer's Z build limit." }
+    ]
+  },
+  "families": [
+    { "familyId": "desk", "category": "furniture", "subcategory": "desks", "recipeId": "desk", "aliases": ["workstation", "office table", "study table"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_large", "printableEnvelopeCm": { "width": 30, "depth": 30, "height": 40 } },
+    { "familyId": "coffee_table", "category": "furniture", "subcategory": "tables", "recipeId": "coffee_table", "aliases": ["side table", "low table", "cocktail table"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_large", "printableEnvelopeCm": { "width": 30, "depth": 30, "height": 40 } },
+    { "familyId": "bookshelf", "category": "furniture", "subcategory": "shelving", "recipeId": "bookshelf", "aliases": ["bookcase", "shelf unit", "book shelf"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_large", "printableEnvelopeCm": { "width": 30, "depth": 30, "height": 40 } },
+    { "familyId": "bench", "category": "furniture", "subcategory": "seating", "recipeId": "bench", "aliases": ["entry bench", "shoe bench", "long seat"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_large", "printableEnvelopeCm": { "width": 30, "depth": 30, "height": 40 } },
+    { "familyId": "nightstand", "category": "furniture", "subcategory": "bedroom", "recipeId": "nightstand", "aliases": ["bedside table", "bedside cabinet", "night table"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "desk_lamp", "category": "lighting", "subcategory": "task lighting", "recipeId": "desk_lamp", "aliases": ["table lamp", "task light", "reading lamp"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "floor_lamp", "category": "lighting", "subcategory": "floor lighting", "recipeId": "floor_lamp", "aliases": ["standing lamp", "corner lamp", "tall lamp"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_large", "printableEnvelopeCm": { "width": 30, "depth": 30, "height": 40 } },
+    { "familyId": "storage_crate", "category": "decor_storage", "subcategory": "storage", "recipeId": "storage_crate", "aliases": ["wood crate", "utility crate", "storage box"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "organizer_box", "category": "decor_storage", "subcategory": "organizers", "recipeId": "organizer_box", "aliases": ["desk organizer", "storage bin", "desktop tray"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "monitor_riser", "category": "decor_storage", "subcategory": "desk accessories", "recipeId": "monitor_riser", "aliases": ["monitor stand", "screen stand", "display riser"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "speaker_stand", "category": "decor_storage", "subcategory": "audio", "recipeId": "speaker_stand", "aliases": ["audio stand", "speaker riser", "studio speaker stand"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } },
+    { "familyId": "plant_stand", "category": "decor_storage", "subcategory": "plant stands", "recipeId": "plant_stand", "aliases": ["flower stand", "pot stand", "plant pedestal"], "supportedMaterials": ["PLA", "PETG", "ABS"], "printerProfileRef": "fdm_standard", "printableEnvelopeCm": { "width": 22, "depth": 22, "height": 25 } }
+  ],
+  "quoteDefaults": { "efficiencyFactor": 1.18, "machineHourlyRateUsd": 2.4, "labourCostUsd": 4, "extraCostUsd": 1.5, "margin": 0.6, "layerHeightMm": 0.2, "densityGramPerCm3": { "PLA": 1.24, "PETG": 1.27, "ABS": 1.04, "TPU": 1.21, "PA-CF": 1.2, "PET-CF": 1.25, "Standard Resin": 1.1 } }
+}

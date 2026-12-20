@@ -18,7 +18,7 @@ export default function Catalog() {
   }, []);
 
   return <main className="catalog-page page-wrap">
-    <section className="catalog-intro"><span className="section-kicker"><span>THE KOTHAR COLLECTION</span><span className="kicker-line" /></span><div className="catalog-title-row"><h1>Made with intention.<br /><em>Kept for a lifetime.</em></h1><p>Four starting points for a home that feels like yours. Each one can be shaped a little differently.</p></div><div className="catalog-rule"><span>01 — OBJECTS FOR EVERYDAY LIVING</span><span>DESIGNED TO ORDER <ArrowUpRight size={14} /></span></div></section>
+    <section className="catalog-intro"><span className="section-kicker"><span>THE KOTHAR COLLECTION</span><span className="kicker-line" /></span><div className="catalog-title-row"><h1>Made with intention.<br /><em>Kept for a lifetime.</em></h1><p>Capability-checked product families, configured for your space and prepared as preliminary print estimates.</p></div><div className="catalog-rule"><span>01 — OBJECTS FOR EVERYDAY LIVING</span><span>DESIGNED TO ORDER <ArrowUpRight size={14} /></span></div></section>
     {loading ? <CatalogSkeleton /> : error ? <div className="catalog-error" role="alert">{error}</div> : <CatalogGrid products={products} />}
     <div className="catalog-bottom"><span>THERE IS MORE THAN ONE WAY TO MAKE A THING.</span><span>BEGIN WITH YOUR OWN WORDS <ArrowUpRight size={14} /></span></div>
   </main>;

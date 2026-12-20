@@ -1,0 +1,281 @@
+[
+  {
+    "id": "desk",
+    "name": "Desk",
+    "category": "desk",
+    "basePrice": 240,
+    "keywords": ["desk", "workstation", "office table", "study table", "writing desk", "computer desk", "work desk"],
+    "defaults": { "width": 120, "depth": 60, "height": 75, "unit": "cm", "color": "natural", "material": "oak", "wallThicknessMm": 2, "leg_count": 4 },
+    "bounds": { "minW": 60, "maxW": 220, "minD": 35, "maxD": 120, "minH": 55, "maxH": 110 },
+    "tags": ["minimal", "wide", "work", "office"],
+    "parameter_schema": {
+      "width": { "default": 120, "min": 60, "max": 220, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 60, "min": 35, "max": 120, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 75, "min": 55, "max": 110, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "leg_count": { "default": 4, "min": 2, "max": 6, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  },
+  {
+    "id": "coffee_table",
+    "name": "Coffee Table",
+    "category": "table",
+    "basePrice": 165,
+    "keywords": ["coffee table", "side table", "low table", "living room table", "cocktail table", "lounge table"],
+    "defaults": { "width": 90, "depth": 55, "height": 45, "unit": "cm", "color": "natural", "material": "oak", "wallThicknessMm": 2, "leg_count": 4 },
+    "bounds": { "minW": 35, "maxW": 160, "minD": 30, "maxD": 100, "minH": 25, "maxH": 75 },
+    "tags": ["low", "minimal", "compact", "living room"],
+    "parameter_schema": {
+      "width": { "default": 90, "min": 35, "max": 160, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 55, "min": 30, "max": 100, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 45, "min": 25, "max": 75, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "leg_count": { "default": 4, "min": 2, "max": 6, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  },
+  {
+    "id": "bookshelf",
+    "name": "Bookshelf",
+    "category": "shelf",
+    "basePrice": 210,
+    "keywords": ["bookshelf", "bookcase", "book shelf", "shelving", "display shelf", "book storage", "shelf unit"],
+    "defaults": { "width": 80, "depth": 30, "height": 160, "unit": "cm", "color": "natural", "material": "oak", "wallThicknessMm": 2, "shelf_count": 5 },
+    "bounds": { "minW": 35, "maxW": 180, "minD": 18, "maxD": 60, "minH": 60, "maxH": 240 },
+    "tags": ["tall", "storage", "minimal", "vertical"],
+    "parameter_schema": {
+      "width": { "default": 80, "min": 35, "max": 180, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 30, "min": 18, "max": 60, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 160, "min": 60, "max": 240, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "shelf_count": { "default": 5, "min": 1, "max": 12, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "shelf_spacing", "expression": "params.height / (params.shelf_count + 1) >= 6", "reason": "Each bookshelf shelf needs at least 60 mm of vertical spacing.", "message": "Requested height {{params.height}} cm with {{params.shelf_count}} shelves provides less than 6 cm spacing." }
+    ]
+  },
+  {
+    "id": "bench",
+    "name": "Bench",
+    "category": "bench",
+    "basePrice": 190,
+    "keywords": ["bench", "entry bench", "hall bench", "shoe bench", "bed end bench", "garden seat", "long seat"],
+    "defaults": { "width": 110, "depth": 38, "height": 45, "unit": "cm", "color": "natural", "material": "oak", "wallThicknessMm": 2, "leg_count": 2 },
+    "bounds": { "minW": 55, "maxW": 200, "minD": 25, "maxD": 65, "minH": 30, "maxH": 65 },
+    "tags": ["long", "minimal", "entryway", "seating"],
+    "parameter_schema": {
+      "width": { "default": 110, "min": 55, "max": 200, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 38, "min": 25, "max": 65, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 45, "min": 30, "max": 65, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "leg_count": { "default": 2, "min": 2, "max": 4, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  },
+  {
+    "id": "nightstand",
+    "name": "Nightstand",
+    "category": "nightstand",
+    "basePrice": 130,
+    "keywords": ["nightstand", "bedside table", "bedside cabinet", "night table", "bedside stand", "small cabinet"],
+    "defaults": { "width": 45, "depth": 38, "height": 55, "unit": "cm", "color": "natural", "material": "walnut", "wallThicknessMm": 2, "drawer_count": 1 },
+    "bounds": { "minW": 25, "maxW": 80, "minD": 25, "maxD": 65, "minH": 35, "maxH": 85 },
+    "tags": ["compact", "bedroom", "storage", "minimal"],
+    "parameter_schema": {
+      "width": { "default": 45, "min": 25, "max": 80, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 38, "min": 25, "max": 65, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 55, "min": 35, "max": 85, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "drawer_count": { "default": 1, "min": 0, "max": 4, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "drawer_spacing", "expression": "params.height >= 35 || params.drawer_count == 0", "reason": "Drawers require a nightstand height of at least 35 cm.", "message": "Drawers require at least 35 cm of height." }
+    ]
+  },
+  {
+    "id": "desk_lamp",
+    "name": "Desk Lamp",
+    "category": "lamp",
+    "basePrice": 95,
+    "keywords": ["desk lamp", "table lamp", "reading lamp", "task light", "study light", "work lamp", "bedside lamp"],
+    "defaults": { "width": 28, "depth": 28, "height": 42, "unit": "cm", "color": "bronze", "material": "metal", "wallThicknessMm": 2 },
+    "bounds": { "minW": 12, "maxW": 50, "minD": 12, "maxD": 50, "minH": 20, "maxH": 90 },
+    "tags": ["compact", "minimal", "lighting", "task"],
+    "parameter_schema": {
+      "width": { "default": 28, "min": 12, "max": 50, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 28, "min": 12, "max": 50, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 42, "min": 20, "max": 90, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "lamp_base", "expression": "params.width >= 0.4 * params.height", "reason": "Desk lamp base width must be at least 40 percent of the lamp height.", "message": "Requested lamp base width {{params.width}} cm is too small for height {{params.height}} cm." }
+    ]
+  },
+  {
+    "id": "floor_lamp",
+    "name": "Floor Lamp",
+    "category": "lamp",
+    "basePrice": 185,
+    "keywords": ["floor lamp", "standing lamp", "standing light", "reading floor light", "corner lamp", "tall lamp"],
+    "defaults": { "width": 38, "depth": 38, "height": 155, "unit": "cm", "color": "black", "material": "metal", "wallThicknessMm": 2 },
+    "bounds": { "minW": 20, "maxW": 70, "minD": 20, "maxD": 70, "minH": 100, "maxH": 220 },
+    "tags": ["tall", "lighting", "minimal", "vertical"],
+    "parameter_schema": {
+      "width": { "default": 38, "min": 20, "max": 70, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 38, "min": 20, "max": 70, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 155, "min": 100, "max": 220, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "lamp_base", "expression": "params.width >= 0.2 * params.height", "reason": "Floor lamp base width must be at least 20 percent of the lamp height.", "message": "Requested lamp base width {{params.width}} cm is too small for height {{params.height}} cm." }
+    ]
+  },
+  {
+    "id": "storage_crate",
+    "name": "Storage Crate",
+    "category": "storage",
+    "basePrice": 75,
+    "keywords": ["storage crate", "wood crate", "storage box", "utility crate", "organizing crate", "carry crate"],
+    "defaults": { "width": 40, "depth": 30, "height": 25, "unit": "cm", "color": "natural", "material": "pine", "wallThicknessMm": 2, "compartment_count": 1 },
+    "bounds": { "minW": 18, "maxW": 90, "minD": 15, "maxD": 70, "minH": 12, "maxH": 60 },
+    "tags": ["compact", "storage", "stackable", "minimal"],
+    "parameter_schema": {
+      "width": { "default": 40, "min": 18, "max": 90, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 30, "min": 15, "max": 70, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 25, "min": 12, "max": 60, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "compartment_count": { "default": 1, "min": 1, "max": 8, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "compartment_size", "expression": "params.width / params.compartment_count >= 3", "reason": "Each compartment needs at least 30 mm width.", "message": "Requested width {{params.width}} cm does not provide 3 cm per compartment at {{params.compartment_count}} compartments." }
+    ]
+  },
+  {
+    "id": "organizer_box",
+    "name": "Organizer Box",
+    "category": "storage",
+    "basePrice": 55,
+    "keywords": ["organizer box", "organiser box", "desk organizer", "desk organiser", "storage organizer", "storage bin", "desktop tray"],
+    "defaults": { "width": 32, "depth": 22, "height": 12, "unit": "cm", "color": "natural", "material": "wood", "wallThicknessMm": 2, "compartments": 3 },
+    "bounds": { "minW": 12, "maxW": 65, "minD": 10, "maxD": 45, "minH": 6, "maxH": 30 },
+    "tags": ["small", "compact", "storage", "desktop"],
+    "parameter_schema": {
+      "width": { "default": 32, "min": 12, "max": 65, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 22, "min": 10, "max": 45, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 12, "min": 6, "max": 30, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "compartments": { "default": 3, "min": 1, "max": 12, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." },
+      { "rule_id": "compartment_size", "expression": "params.width / params.compartments >= 3", "reason": "Each compartment needs at least 30 mm width.", "message": "Requested width {{params.width}} cm does not provide 3 cm per compartment at {{params.compartments}} compartments." }
+    ]
+  },
+  {
+    "id": "monitor_riser",
+    "name": "Monitor Riser",
+    "category": "desk_accessory",
+    "basePrice": 90,
+    "keywords": ["monitor riser", "monitor stand", "screen stand", "computer riser", "display riser", "desk shelf"],
+    "defaults": { "width": 55, "depth": 24, "height": 10, "unit": "cm", "color": "natural", "material": "oak", "wallThicknessMm": 2, "support_count": 2 },
+    "bounds": { "minW": 30, "maxW": 100, "minD": 15, "maxD": 40, "minH": 5, "maxH": 25 },
+    "tags": ["minimal", "desk", "compact", "ergonomic"],
+    "parameter_schema": {
+      "width": { "default": 55, "min": 30, "max": 100, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 24, "min": 15, "max": 40, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 10, "min": 5, "max": 25, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "support_count": { "default": 2, "min": 1, "max": 4, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  },
+  {
+    "id": "speaker_stand",
+    "name": "Speaker Stand",
+    "category": "stand",
+    "basePrice": 115,
+    "keywords": ["speaker stand", "audio stand", "monitor speaker stand", "studio speaker stand", "speaker riser", "sound stand"],
+    "defaults": { "width": 28, "depth": 28, "height": 65, "unit": "cm", "color": "black", "material": "metal", "wallThicknessMm": 2 },
+    "bounds": { "minW": 15, "maxW": 55, "minD": 15, "maxD": 55, "minH": 35, "maxH": 120 },
+    "tags": ["tall", "audio", "minimal", "compact"],
+    "parameter_schema": {
+      "width": { "default": 28, "min": 15, "max": 55, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 28, "min": 15, "max": 55, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 65, "min": 35, "max": 120, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  },
+  {
+    "id": "plant_stand",
+    "name": "Plant Stand",
+    "category": "stand",
+    "basePrice": 85,
+    "keywords": ["plant stand", "flower stand", "planter stand", "indoor plant stand", "pot stand", "plant pedestal"],
+    "defaults": { "width": 30, "depth": 30, "height": 55, "unit": "cm", "color": "natural", "material": "wood", "wallThicknessMm": 2, "shelf_count": 1 },
+    "bounds": { "minW": 15, "maxW": 70, "minD": 15, "maxD": 70, "minH": 20, "maxH": 120 },
+    "tags": ["tall", "minimal", "decor", "compact"],
+    "parameter_schema": {
+      "width": { "default": 30, "min": 15, "max": 70, "step": 1, "unit": "cm", "type": "number" },
+      "depth": { "default": 30, "min": 15, "max": 70, "step": 1, "unit": "cm", "type": "number" },
+      "height": { "default": 55, "min": 20, "max": 120, "step": 1, "unit": "cm", "type": "number" },
+      "wallThicknessMm": { "default": 2, "min": 0.8, "max": 10, "step": 0.1, "unit": "mm", "type": "number" },
+      "shelf_count": { "default": 1, "min": 1, "max": 5, "step": 1, "unit": "count", "type": "count" }
+    },
+    "feasibility_rules": [
+      { "rule_id": "wall_min", "expression": "params.wallThicknessMm >= material.minWallThicknessMm", "reason": "Wall thickness is below the selected material minimum.", "message": "Requested wall thickness {{params.wallThicknessMm}} mm is below this material's minimum {{limit}} mm." },
+      { "rule_id": "fits_x", "expression": "params.width * 10 <= printer.buildVolumeMm.x", "reason": "Width exceeds the selected printer X build volume.", "message": "Requested x size {{requested}} mm exceeds this printer's x limit {{limit}} mm." },
+      { "rule_id": "fits_y", "expression": "params.depth * 10 <= printer.buildVolumeMm.y", "reason": "Depth exceeds the selected printer Y build volume.", "message": "Requested y size {{requested}} mm exceeds this printer's y limit {{limit}} mm." },
+      { "rule_id": "fits_z", "expression": "params.height * 10 <= printer.buildVolumeMm.z", "reason": "Height exceeds the selected printer Z build volume.", "message": "Requested z size {{requested}} mm exceeds this printer's z limit {{limit}} mm." }
+    ]
+  }
+]

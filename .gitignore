@@ -1,6 +1,10 @@
 node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 client/dist/
 client/.env
 server/.env
 server/models/*.glb
 !server/models/.gitkeep
+server/data/*.jsonl

@@ -98,6 +98,63 @@ function makeFurnitureGlb(width, depth, height, color, category = 'desk') {
   return Buffer.concat([header, json, binaryHeader, paddedBinary]);
 }
 
+function makeParametricGlb(geometry, color = [0.68, 0.51, 0.33]) {
+  const positions = new Float32Array([
+    -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
+    0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5,
+    -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5,
+    -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5,
+    0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5,
+    -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5,
+  ]);
+  const indices = new Uint16Array([
+    0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11,
+    12, 13, 14, 12, 14, 15, 16, 17, 18, 16, 18, 19, 20, 21, 22, 20, 22, 23,
+  ]);
+  const positionsBuffer = Buffer.from(positions.buffer);
+  const indicesBuffer = Buffer.from(indices.buffer);
+  const binary = Buffer.concat([positionsBuffer, indicesBuffer]);
+  const nodes = geometry.parts.map((part) => ({
+    name: part.name,
+    mesh: 0,
+    scale: [part.widthMm / 1000, part.heightMm / 1000, part.depthMm / 1000],
+    translation: [part.centerMm.x / 1000, part.centerMm.y / 1000, part.centerMm.z / 1000],
+  }));
+  const document = {
+    asset: { version: '2.0', generator: 'Kothar shared parametric geometry' },
+    scene: 0,
+    scenes: [{ nodes: nodes.map((_node, index) => index) }],
+    nodes,
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1, material: 0 }] }],
+    materials: [{ name: 'Production material preview', pbrMetallicRoughness: { baseColorFactor: [...color, 1], metallicFactor: 0.05, roughnessFactor: 0.72 } }],
+    buffers: [{ byteLength: binary.length }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: positionsBuffer.length, target: 34962 },
+      { buffer: 0, byteOffset: positionsBuffer.length, byteLength: indicesBuffer.length, target: 34963 },
+    ],
+    accessors: [
+      { bufferView: 0, componentType: 5126, count: 24, type: 'VEC3', min: [-0.5, -0.5, -0.5], max: [0.5, 0.5, 0.5] },
+      { bufferView: 1, componentType: 5123, count: 36, type: 'SCALAR', min: [0], max: [23] },
+    ],
+  };
+  let json = Buffer.from(JSON.stringify(document));
+  const jsonPadding = (4 - (json.length % 4)) % 4;
+  if (jsonPadding) json = Buffer.concat([json, Buffer.alloc(jsonPadding, 0x20)]);
+  const binaryPadding = (4 - (binary.length % 4)) % 4;
+  const paddedBinary = binaryPadding ? Buffer.concat([binary, Buffer.alloc(binaryPadding)]) : binary;
+  const totalLength = 12 + 8 + json.length + 8 + paddedBinary.length;
+  const header = Buffer.alloc(20);
+  header.writeUInt32LE(0x46546c67, 0);
+  header.writeUInt32LE(2, 4);
+  header.writeUInt32LE(totalLength, 8);
+  header.writeUInt32LE(json.length, 12);
+  header.writeUInt32LE(0x4e4f534a, 16);
+  const binaryHeader = Buffer.alloc(8);
+  binaryHeader.writeUInt32LE(paddedBinary.length, 0);
+  binaryHeader.writeUInt32LE(0x004e4942, 4);
+  return Buffer.concat([header, json, binaryHeader, paddedBinary]);
+}
+
 async function findScultaCli() {
   if (process.env.SCULTA_BIN) return { executable: process.env.SCULTA_BIN, prefixArgs: [] };
   let current = path.dirname(require.resolve('sculta-3d'));
@@ -117,43 +174,14 @@ async function findScultaCli() {
   throw new Error('Unable to locate the Sculta CLI. Set SCULTA_BIN to its executable path.');
 }
 
-async function generateModel(product, id, modelsDirectory) {
+async function generateModel(product, id, modelsDirectory, geometry) {
   await fs.mkdir(modelsDirectory, { recursive: true });
   const outputName = `${id}.glb`;
   const outputPath = path.join(modelsDirectory, outputName);
-  if (String(process.env.USE_MOCK_3D || 'true').toLowerCase() === 'true') {
-    const { width, depth, height, material, color } = product.specs;
-    const colorFactor = COLOR_FACTORS[color] || MATERIAL_COLORS[material] || COLOR_FACTORS.natural;
-    const model = makeFurnitureGlb(width / 100, depth / 100, height / 100, colorFactor, product.category);
-    await fs.writeFile(outputPath, model);
-    return `/models/${outputName}`;
-  }
-
-  const dimensions = product.specs;
-  const colorFactor = COLOR_FACTORS[dimensions.color] || MATERIAL_COLORS[dimensions.material] || COLOR_FACTORS.natural;
-  const script = `units("m")\nproduct = box(${(dimensions.width / 100).toFixed(3)}, ${(dimensions.depth / 100).toFixed(3)}, ${(dimensions.height / 100).toFixed(3)}) | mat("${dimensions.material}", color=(${colorFactor.map((value) => value.toFixed(3)).join(', ')}), roughness=0.72)\n`;
-  const workDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'kothar-sculta-'));
-  const inputPath = path.join(workDirectory, 'product.sculta');
-  try {
-    await fs.writeFile(inputPath, script, 'utf8');
-    const cli = await findScultaCli();
-    await execFileAsync(cli.executable, [...cli.prefixArgs, 'eval', '--no-strict', '--out', outputPath, inputPath], {
-      timeout: Number(process.env.SCULTA_TIMEOUT_MS) || 20000,
-      maxBuffer: 1024 * 1024,
-      windowsHide: true,
-    });
-    const stat = await fs.stat(outputPath).catch(() => null);
-    if (!stat || stat.size < 32) throw new Error('Sculta finished without producing a valid GLB file.');
-    return `/models/${outputName}`;
-  } catch (error) {
-    await fs.rm(outputPath, { force: true });
-    if (error.killed || error.code === 'ETIMEDOUT') throw Object.assign(new Error('Sculta took too long to generate this model. Try again with a simpler product.'), { code: 'MODEL_GENERATION_TIMEOUT' });
-    if (error.code === 'ENOENT') throw Object.assign(new Error('Sculta CLI was not found. Install sculta-3d or set SCULTA_BIN.'), { code: 'SCULTA_NOT_FOUND' });
-    if (error.message.includes('valid GLB')) throw Object.assign(error, { code: 'MODEL_OUTPUT_MISSING' });
-    throw Object.assign(new Error(`Sculta could not generate this product: ${(error.stderr || error.message).trim().slice(0, 300)}`), { code: 'SCULTA_FAILED' });
-  } finally {
-    await fs.rm(workDirectory, { recursive: true, force: true });
-  }
+  if (!geometry?.parts?.length) throw new Error('Shared parametric geometry is required to generate a product model.');
+  const colorFactor = COLOR_FACTORS[product.specs.color] || MATERIAL_COLORS[product.specs.material] || COLOR_FACTORS.natural;
+  await fs.writeFile(outputPath, makeParametricGlb(geometry, colorFactor));
+  return `/models/${outputName}`;
 }
 
 async function ensureSampleModel(modelsDirectory) {
@@ -174,4 +202,4 @@ async function ensureSampleModel(modelsDirectory) {
   }
 }
 
-module.exports = { generateModel, ensureSampleModel, makeFurnitureGlb, findScultaCli };
+module.exports = { generateModel, ensureSampleModel, makeFurnitureGlb, makeParametricGlb, findScultaCli };
